@@ -17,8 +17,13 @@ def standard_normal_cdf(z):
     
     return 0.5*(1+sp.erf(z/np.sqrt(2)))
 
-# Step 2 - standard_normal_ppf (not yet solved)
-# TODO: implement
+# Step 2 - standard_normal_ppf
+import math
+
+def standard_normal_ppf(p):
+    """Return z such that Phi(z) = p for p in (0, 1)."""
+    # TODO: implement a rational approximation to the inverse standard normal CDF
+    return sp.erfinv(2*p-1)*np.sqrt(2)
 
 # Step 3 - pooled_proportion (not yet solved)
 # TODO: implement
