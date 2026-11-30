@@ -51,3 +51,10 @@ def two_sided_p_value(z):
 
     return p
 
+# Step 7 - unpooled_standard_error
+def unpooled_standard_error(successes_a, total_a, successes_b, total_b):
+    # TODO: return the unpooled SE of the difference between two sample proportions.
+    p_a = successes_a/total_a
+    p_b = successes_b/total_b
+    return math.sqrt((p_a*(1-p_a)/total_a)+ (p_b*(1-p_b)/total_b))
+
