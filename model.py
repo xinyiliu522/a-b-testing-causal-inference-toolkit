@@ -25,63 +25,16 @@ def standard_normal_ppf(p):
     # TODO: implement a rational approximation to the inverse standard normal CDF
     return sp.erfinv(2*p-1)*np.sqrt(2)
 
-# Step 3 - pooled_proportion (not yet solved)
-# TODO: implement
+# Step 3 - pooled_proportion
+def pooled_proportion(successes_a, total_a, successes_b, total_b):
+    # TODO: Compute the pooled success proportion across two groups for the null of equal rates.
+    return (successes_a + successes_b)/(total_a+total_b)
 
-# Step 4 - pooled_standard_error (not yet solved)
-# TODO: implement
+# Step 4 - pooled_standard_error
+import math
 
-# Step 5 - two_proportion_z_statistic (not yet solved)
-# TODO: implement
-
-# Step 6 - two_sided_p_value (not yet solved)
-# TODO: implement
-
-# Step 7 - unpooled_standard_error (not yet solved)
-# TODO: implement
-
-# Step 8 - confidence_interval_from_se (not yet solved)
-# TODO: implement
-
-# Step 9 - required_sample_size_per_variant (not yet solved)
-# TODO: implement
-
-# Step 10 - statistical_power (not yet solved)
-# TODO: implement
-
-# Step 11 - chi_square_statistic (not yet solved)
-# TODO: implement
-
-# Step 12 - sample_ratio_mismatch_check (not yet solved)
-# TODO: implement
-
-# Step 13 - bonferroni_correction (not yet solved)
-# TODO: implement
-
-# Step 14 - benjamini_hochberg_correction (not yet solved)
-# TODO: implement
-
-# Step 15 - group_mean_change (not yet solved)
-# TODO: implement
-
-# Step 16 - difference_in_differences_simple (not yet solved)
-# TODO: implement
-
-# Step 17 - build_did_design_matrix (not yet solved)
-# TODO: implement
-
-# Step 18 - ols_normal_equations (not yet solved)
-# TODO: implement
-
-# Step 19 - did_effect_from_regression (not yet solved)
-# TODO: implement
-
-# Step 20 - fit_synthetic_control_weights (not yet solved)
-# TODO: implement
-
-# Step 21 - synthetic_control_effect (not yet solved)
-# TODO: implement
-
-# Step 22 - ship_decision (not yet solved)
-# TODO: implement
+def pooled_standard_error(pooled_p, total_a, total_b):
+    """Standard error of the difference in two proportions under the pooled null."""
+    # TODO: compute sqrt( p*(1-p) * (1/n_a + 1/n_b) ) using the pooled proportion.
+    return math.sqrt(pooled_p*(1-pooled_p)*(1/total_a + 1/total_b))
 
