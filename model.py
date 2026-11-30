@@ -67,3 +67,18 @@ def confidence_interval_from_se(point_estimate, standard_error, confidence_level
     CI_lower = point_estimate - standard_error*z
     return((CI_lower, CI_upper))
 
+# Step 9 - required_sample_size_per_variant
+import math
+
+def required_sample_size_per_variant(baseline_rate, minimum_detectable_effect, alpha, power):
+    # TODO: return the minimum per-variant sample size for a two-proportion z-test at given alpha and power.
+    p1 = baseline_rate
+    MDE = minimum_detectable_effect
+
+    p2 = p1 + MDE
+    pbar = (p1+p2)/2
+    z_alpha = standard_normal_ppf(1-alpha/2)
+    z_beta = standard_normal_ppf(power)
+    n = (z_alpha*(math.sqrt(2*pbar*(1-pbar)))+z_beta*math.sqrt((p1*(1-p1) + p2*(1-p2))))**2/MDE**2
+    return math.ceil(n)
+
